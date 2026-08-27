@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>DISHA | Lunar Intelligence Platform</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     TOP BAR
+     ===================================================== -->
+
+<header class="topbar">
+
+    <div>
+
+        <h1>DISHA</h1>
+
+        <p>
+            Data-driven Integration & Site-selection for
+            Habitability & Astro-exploration
+        </p>
+
+    </div>
+
+
+    <div class="api-status">
+
+        <span id="apiDot"></span>
+
+        <span id="apiStatus">
+            Checking API...
+        </span>
+
+    </div>
+
+</header>
+
+
+
+<main>
+
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+
+<section class="hero">
+
+    <div>
+
+        <div class="eyebrow">
+            LUNAR DATA INTELLIGENCE
+        </div>
+
+
+        <h2>
+            From raw lunar data<br>
+            to exploration intelligence.
+        </h2>
+
+
+        <p>
+            Upload OHRC, DFSAR, TMC and LRO datasets,
+            analyze lunar terrain, fuse multi-sensor
+            intelligence and generate candidate site
+            recommendations through the DISHA API.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MODULE 01 — SENSOR DATA
+     ===================================================== -->
+
+<section>
+
+    <div class="section-heading">
+
+        <div>
+
+            <div class="eyebrow">
+                MODULE 01
+            </div>
+
+            <h2>
+                Mission Data
+            </h2>
+
+        </div>
+
+
+        <p>
+            Upload compatible raster datasets
+            for lunar analysis.
+        </p>
+
+    </div>
+
+
+
+    <div class="sensor-grid">
+
+
+        <!-- =================================================
+             OHRC
+             ================================================= -->
+
+        <div class="sensor-card">
+
+            <div class="sensor-header">
+
+                <div class="sensor-code">
+                    OHRC
+                </div>
+
+                <div class="sensor-number">
+                    01
+                </div>
+
+            </div>
+
+
+            <h3>
+                Orbiter High Resolution Camera
+            </h3>
+
+
+            <p>
+                High-resolution optical lunar imagery
+                for surface and crater characterization.
+            </p>
+
+
+            <input
+                type="file"
+                id="ohrcFile"
+                accept=".tif,.tiff,.img,.jp2"
+            >
+
+
+            <button
+                onclick="uploadFile('ohrc')"
+            >
+                Upload OHRC
+            </button>
+
+
+            <div
+                id="ohrcResult"
+                class="upload-result"
+            >
+                Waiting for file...
+            </div>
+
+
+            <div
+                id="ohrcStatus"
+                class="sensor-status"
+            >
+                Awaiting data
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             DFSAR
+             ================================================= -->
+
+        <div class="sensor-card">
+
+            <div class="sensor-header">
+
+                <div class="sensor-code">
+                    DFSAR
+                </div>
+
+                <div class="sensor-number">
+                    02
+                </div>
+
+            </div>
+
+
+            <h3>
+                Dual Frequency SAR
+            </h3>
+
+
+            <p>
+                Radar information for subsurface
+                and terrain characterization.
+            </p>
+
+
+            <input
+                type="file"
+                id="dfsarFile"
+                accept=".tif,.tiff,.img,.jp2"
+            >
+
+
+            <button
+                onclick="uploadFile('dfsar')"
+            >
+                Upload DFSAR
+            </button>
+
+
+            <div
+                id="dfsarResult"
+                class="upload-result"
+            >
+                Waiting for file...
+            </div>
+
+
+            <div
+                id="dfsarStatus"
+                class="sensor-status"
+            >
+                Awaiting data
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             TMC
+             ================================================= -->
+
+        <div class="sensor-card">
+
+            <div class="sensor-header">
+
+                <div class="sensor-code">
+                    TMC
+                </div>
+
+                <div class="sensor-number">
+                    03
+                </div>
+
+            </div>
+
+
+            <h3>
+                Terrain Mapping Camera
+            </h3>
+
+
+            <p>
+                Terrain and elevation information
+                for lunar site analysis.
+            </p>
+
+
+            <input
+                type="file"
+                id="tmcFile"
+                accept=".tif,.tiff,.img,.jp2"
+            >
+
+
+            <button
+                onclick="uploadFile('tmc')"
+            >
+                Upload TMC
+            </button>
+
+
+            <div
+                id="tmcResult"
+                class="upload-result"
+            >
+                Waiting for file...
+            </div>
+
+
+            <div
+                id="tmcStatus"
+                class="sensor-status"
+            >
+                Awaiting data
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             LRO
+             ================================================= -->
+
+        <div class="sensor-card">
+
+            <div class="sensor-header">
+
+                <div class="sensor-code">
+                    LRO
+                </div>
+
+                <div class="sensor-number">
+                    04
+                </div>
+
+            </div>
+
+
+            <h3>
+                Lunar Reconnaissance Orbiter
+            </h3>
+
+
+            <p>
+                External lunar mission data for
+                cross-mission analysis.
+            </p>
+
+
+            <input
+                type="file"
+                id="lroFile"
+                accept=".tif,.tiff,.img,.jp2"
+            >
+
+
+            <button
+                onclick="uploadFile('lro')"
+            >
+                Upload LRO
+            </button>
+
+
+            <div
+                id="lroResult"
+                class="upload-result"
+            >
+                Waiting for file...
+            </div>
+
+
+            <div
+                id="lroStatus"
+                class="sensor-status"
+            >
+                Awaiting data
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MODULE 02 — CRATER INTELLIGENCE
+     ===================================================== -->
+
+<section class="analysis-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <div class="eyebrow">
+                MODULE 02
+            </div>
+
+            <h2>
+                Crater Intelligence
+            </h2>
+
+        </div>
+
+
+        <p>
+            Run adaptive candidate detection on
+            uploaded lunar raster data.
+        </p>
+
+    </div>
+
+
+
+    <div class="analysis-panel">
+
+
+        <!-- =================================================
+             ANALYSIS CONTROL
+             ================================================= -->
+
+        <div class="analysis-control">
+
+            <label for="datasetSelector">
+                ANALYSIS DATASET
+            </label>
+
+
+            <select
+                id="datasetSelector"
+            >
+
+                <option value="">
+                    Upload a dataset first
+                </option>
+
+            </select>
+
+
+            <button
+                onclick="analyzeCraters()"
+                class="analyze-button"
+            >
+                Run Crater Analysis
+            </button>
+
+        </div>
+
+
+
+        <!-- =================================================
+             CURRENT SENSOR
+             ================================================= -->
+
+        <div class="current-analysis">
+
+            <span>
+                ACTIVE DATASET
+            </span>
+
+            <strong id="analysisSensor">
+                —
+            </strong>
+
+        </div>
+
+
+
+        <!-- =================================================
+             SUMMARY
+             ================================================= -->
+
+        <div
+            id="analysisSummary"
+            class="analysis-summary"
+        >
+
+            <div class="summary-card">
+
+                <span>
+                    DETECTED CANDIDATES
+                </span>
+
+                <strong id="candidateCount">
+                    —
+                </strong>
+
+            </div>
+
+
+
+            <div class="summary-card">
+
+                <span>
+                    THRESHOLD
+                </span>
+
+                <strong id="thresholdValue">
+                    —
+                </strong>
+
+            </div>
+
+
+
+            <div class="summary-card">
+
+                <span>
+                    RASTER
+                </span>
+
+                <strong id="rasterSize">
+                    —
+                </strong>
+
+            </div>
+
+
+
+            <div class="summary-card">
+
+                <span>
+                    CRS
+                </span>
+
+                <strong id="rasterCrs">
+                    —
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             CRATER RESULTS
+             ================================================= -->
+
+        <div class="results-heading">
+
+            <h3>
+                Candidate Craters
+            </h3>
+
+
+            <span id="analysisStatus">
+                No analysis performed
+            </span>
+
+        </div>
+
+
+        <div
+            id="craterResults"
+            class="crater-results"
+        >
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    ◯
+                </div>
+
+                <p>
+                    Upload a lunar raster and
+                    run crater analysis.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             RAW JSON
+             ================================================= -->
+
+        <details class="raw-data">
+
+            <summary>
+                View raw API response
+            </summary>
+
+
+            <pre id="analysisResult">
+No response yet.
+            </pre>
+
+        </details>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MODULE 03 — MULTI-SENSOR INTELLIGENCE
+     ===================================================== -->
+
+<section class="fusion-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <div class="eyebrow">
+                MODULE 03
+            </div>
+
+            <h2>
+                Multi-Sensor Intelligence
+            </h2>
+
+        </div>
+
+
+        <p>
+            Track the datasets available for
+            cross-sensor intelligence and fusion.
+        </p>
+
+    </div>
+
+
+
+    <div class="fusion-panel">
+
+
+        <div class="fusion-summary">
+
+            <span>
+                ANALYSIS READY
+            </span>
+
+            <strong id="fusionReadyCount">
+                0 / 4
+            </strong>
+
+        </div>
+
+
+
+        <div class="fusion-grid">
+
+
+            <div class="fusion-card">
+
+                <span>
+                    OHRC
+                </span>
+
+                <strong id="fusion-ohrc">
+                    OHRC • Awaiting data
+                </strong>
+
+            </div>
+
+
+
+            <div class="fusion-card">
+
+                <span>
+                    DFSAR
+                </span>
+
+                <strong id="fusion-dfsar">
+                    DFSAR • Awaiting data
+                </strong>
+
+            </div>
+
+
+
+            <div class="fusion-card">
+
+                <span>
+                    TMC
+                </span>
+
+                <strong id="fusion-tmc">
+                    TMC • Awaiting data
+                </strong>
+
+            </div>
+
+
+
+            <div class="fusion-card">
+
+                <span>
+                    LRO
+                </span>
+
+                <strong id="fusion-lro">
+                    LRO • Awaiting data
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MODULE 04 — ESI + ICE ESTIMATION
+     ===================================================== -->
+
+<section class="esi-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <div class="eyebrow">
+                MODULE 04
+            </div>
+
+            <h2>
+                Exploration Suitability
+            </h2>
+
+        </div>
+
+
+        <p>
+            Evaluate multi-sensor exploration suitability
+            and estimate relative ice potential.
+        </p>
+
+    </div>
+
+
+
+    <div class="esi-panel">
+
+
+        <!-- =================================================
+             ESI MAIN SCORES
+             ================================================= -->
+
+        <div class="esi-main-grid">
+
+
+            <div class="esi-score-card">
+
+                <span>
+                    EXPLORATION SUITABILITY INDEX
+                </span>
+
+
+                <strong id="esiPercentage">
+                    —
+                </strong>
+
+
+                <div
+                    id="esiClassification"
+                    class="esi-classification"
+                >
+                    Awaiting analysis
+                </div>
+
+            </div>
+
+
+
+            <div class="esi-score-card">
+
+                <span>
+                    ICE POTENTIAL INDICATOR
+                </span>
+
+
+                <strong id="icePercentage">
+                    —
+                </strong>
+
+
+                <div
+                    id="iceClassification"
+                    class="esi-classification"
+                >
+                    Awaiting analysis
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             SENSOR SCORES
+             ================================================= -->
+
+        <div class="results-heading">
+
+            <h3>
+                Sensor Contributions
+            </h3>
+
+        </div>
+
+
+        <div class="esi-sensor-grid">
+
+
+            <div class="esi-sensor-card">
+
+                <span>
+                    OHRC
+                </span>
+
+                <strong id="esi-ohrc">
+                    —
+                </strong>
+
+            </div>
+
+
+
+            <div class="esi-sensor-card">
+
+                <span>
+                    DFSAR
+                </span>
+
+                <strong id="esi-dfsar">
+                    —
+                </strong>
+
+            </div>
+
+
+
+            <div class="esi-sensor-card">
+
+                <span>
+                    TMC
+                </span>
+
+                <strong id="esi-tmc">
+                    —
+                </strong>
+
+            </div>
+
+
+
+            <div class="esi-sensor-card">
+
+                <span>
+                    LRO
+                </span>
+
+                <strong id="esi-lro">
+                    —
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             CONTROL
+             ================================================= -->
+
+        <div class="esi-control">
+
+            <button
+                onclick="calculateESI()"
+            >
+                Calculate ESI & Ice Potential
+            </button>
+
+        </div>
+
+
+
+        <!-- =================================================
+             STATUS
+             ================================================= -->
+
+        <div class="results-heading">
+
+            <h3>
+                Analysis Status
+            </h3>
+
+            <span id="esiStatus">
+                No analysis performed
+            </span>
+
+        </div>
+
+
+
+        <!-- =================================================
+             RAW RESPONSE
+             ================================================= -->
+
+        <details class="raw-data">
+
+            <summary>
+                View raw ESI response
+            </summary>
+
+
+            <pre id="esiResult">
+No response yet.
+            </pre>
+
+        </details>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MODULE 05 — SITE INTELLIGENCE
+     ===================================================== -->
+
+<section class="site-intelligence-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <div class="eyebrow">
+                MODULE 05
+            </div>
+
+            <h2>
+                Site Intelligence
+            </h2>
+
+        </div>
+
+
+        <p>
+            Convert multi-sensor intelligence into a
+            lunar site suitability assessment and
+            mission-priority recommendation.
+        </p>
+
+    </div>
+
+
+
+    <div class="site-intelligence-panel">
+
+
+        <!-- =================================================
+             SITE SCORE
+             ================================================= -->
+
+        <div class="site-score-header">
+
+            <div>
+
+                <span class="site-label">
+                    OVERALL SITE SUITABILITY
+                </span>
+
+                <strong id="siteSuitabilityPercentage">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div
+                id="siteSuitabilityClassification"
+                class="site-classification"
+            >
+                Awaiting analysis
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             RANKING COMPONENTS
+             ================================================= -->
+
+        <div class="site-components">
+
+
+            <div class="site-component">
+
+                <span>
+                    OHRC
+                </span>
+
+                <strong id="site-ohrc">
+                    —
+                </strong>
+
+                <small>
+                    Optical Surface
+                </small>
+
+            </div>
+
+
+
+            <div class="site-component">
+
+                <span>
+                    DFSAR
+                </span>
+
+                <strong id="site-dfsar">
+                    —
+                </strong>
+
+                <small>
+                    Radar Terrain
+                </small>
+
+            </div>
+
+
+
+            <div class="site-component">
+
+                <span>
+                    TMC
+                </span>
+
+                <strong id="site-tmc">
+                    —
+                </strong>
+
+                <small>
+                    Terrain Mapping
+                </small>
+
+            </div>
+
+
+
+            <div class="site-component">
+
+                <span>
+                    LRO
+                </span>
+
+                <strong id="site-lro">
+                    —
+                </strong>
+
+                <small>
+                    Lunar Reference
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             RECOMMENDATION
+             ================================================= -->
+
+        <div class="site-recommendation">
+
+            <div class="recommendation-label">
+                MISSION RECOMMENDATION
+            </div>
+
+
+            <div
+                id="siteRecommendation"
+                class="recommendation-text"
+            >
+                Run Site Intelligence analysis to
+                generate a recommendation.
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             CONTROL
+             ================================================= -->
+
+        <div class="site-control">
+
+            <button
+                onclick="calculateSiteIntelligence()"
+                class="site-analysis-button"
+            >
+                Run Site Intelligence
+            </button>
+
+        </div>
+
+
+
+        <!-- =================================================
+             STATUS
+             ================================================= -->
+
+        <div class="site-status-row">
+
+            <span>
+                ANALYSIS STATUS
+            </span>
+
+            <strong id="siteIntelligenceStatus">
+                No analysis performed
+            </strong>
+
+        </div>
+
+
+
+        <!-- =================================================
+             RAW RESPONSE
+             ================================================= -->
+
+        <details class="raw-data">
+
+            <summary>
+                View raw Site Intelligence response
+            </summary>
+
+
+            <pre id="siteIntelligenceResult">
+No response yet.
+            </pre>
+
+        </details>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PIPELINE
+     ===================================================== -->
+
+<section class="pipeline-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <div class="eyebrow">
+                DISHA PIPELINE
+            </div>
+
+
+            <h2>
+                From data to decisions
+            </h2>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="pipeline">
+
+
+        <div>
+
+            <span>
+                01
+            </span>
+
+            Data Upload
+
+        </div>
+
+
+        <div class="arrow">
+            →
+        </div>
+
+
+        <div>
+
+            <span>
+                02
+            </span>
+
+            Harmonization
+
+        </div>
+
+
+        <div class="arrow">
+            →
+        </div>
+
+
+        <div>
+
+            <span>
+                03
+            </span>
+
+            Detection
+
+        </div>
+
+
+        <div class="arrow">
+            →
+        </div>
+
+
+        <div>
+
+            <span>
+                04
+            </span>
+
+            Sensor Fusion
+
+        </div>
+
+
+        <div class="arrow">
+            →
+        </div>
+
+
+        <div>
+
+            <span>
+                05
+            </span>
+
+            Site Intelligence
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+
+<footer>
+
+    <div>
+        DISHA
+    </div>
+
+
+    <p>
+        Lunar Intelligence & Exploration
+        Decision Support System
+    </p>
+
+</footer>
+
+
+
+<script src="app.js"></script>
+
+</body>
+
+</html>

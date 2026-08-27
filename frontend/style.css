@@ -1,0 +1,1123 @@
+* {
+    box-sizing: border-box;
+}
+
+
+:root {
+    --background: #06101c;
+    --panel: #0b1928;
+    --panel-light: #102235;
+    --border: #20384f;
+    --text: #eaf4ff;
+    --muted: #91a9bd;
+    --accent: #56b4ff;
+    --success: #43d89a;
+    --warning: #f0b429;
+    --danger: #ff5c5c;
+}
+
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   TOP BAR
+   ===================================================== */
+
+.topbar {
+    min-height: 82px;
+    padding: 20px 5%;
+
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(6, 16, 28, 0.95);
+}
+
+
+.topbar h1 {
+    margin: 0;
+
+    font-size: 30px;
+
+    letter-spacing: 3px;
+}
+
+
+.topbar p {
+    margin: 4px 0 0;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+.api-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 14px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 30px;
+
+    font-size: 13px;
+}
+
+
+#apiDot {
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: var(--warning);
+}
+
+
+/* =====================================================
+   MAIN
+   ===================================================== */
+
+main {
+    max-width: 1250px;
+
+    margin: auto;
+
+    padding: 50px 28px;
+}
+
+
+section {
+    margin-bottom: 75px;
+}
+
+
+/* =====================================================
+   HERO
+   ===================================================== */
+
+.hero {
+    padding: 45px 0 70px;
+}
+
+
+.eyebrow {
+    color: var(--accent);
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    font-weight: bold;
+
+    margin-bottom: 12px;
+}
+
+
+.hero h2 {
+    margin: 0;
+
+    font-size: clamp(38px, 6vw, 70px);
+
+    line-height: 1.02;
+
+    letter-spacing: -2px;
+}
+
+
+.hero p {
+    max-width: 700px;
+
+    margin-top: 25px;
+
+    color: var(--muted);
+
+    font-size: 17px;
+}
+
+
+/* =====================================================
+   SECTION HEADINGS
+   ===================================================== */
+
+.section-heading {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: end;
+
+    gap: 30px;
+
+    margin-bottom: 25px;
+}
+
+
+.section-heading h2 {
+    margin: 0;
+
+    font-size: 32px;
+}
+
+
+.section-heading > p {
+    max-width: 420px;
+
+    color: var(--muted);
+}
+
+
+/* =====================================================
+   SENSOR GRID
+   ===================================================== */
+
+.sensor-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 18px;
+}
+
+
+.sensor-card {
+    padding: 25px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.sensor-card:hover {
+    transform: translateY(-2px);
+
+    border-color: #315a78;
+}
+
+
+.sensor-header {
+    display: flex;
+
+    justify-content: space-between;
+}
+
+
+.sensor-code {
+    color: var(--accent);
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+
+.sensor-number {
+    color: #536b80;
+
+    font-size: 12px;
+}
+
+
+.sensor-card h3 {
+    margin: 18px 0 8px;
+
+    font-size: 20px;
+}
+
+
+.sensor-card p {
+    color: var(--muted);
+
+    font-size: 14px;
+}
+
+
+input[type="file"] {
+    width: 100%;
+
+    margin: 18px 0;
+
+    color: var(--muted);
+}
+
+
+button {
+    border: 0;
+
+    border-radius: 8px;
+
+    padding: 11px 18px;
+
+    background: var(--accent);
+
+    color: #03101b;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+button:hover {
+    opacity: 0.85;
+
+    transform: translateY(-1px);
+}
+
+
+.upload-result {
+    min-height: 45px;
+
+    margin-top: 16px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    word-break: break-word;
+}
+
+
+.sensor-status {
+    margin-top: 8px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   CRATER ANALYSIS
+   ===================================================== */
+
+.analysis-section {
+    margin-top: 20px;
+}
+
+
+.analysis-panel {
+    padding: 28px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+}
+
+
+.analysis-control {
+    display: grid;
+
+    grid-template-columns:
+        180px 1fr auto;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+.analysis-control label {
+    color: var(--muted);
+
+    font-size: 11px;
+
+    letter-spacing: 1.5px;
+
+    font-weight: bold;
+}
+
+
+.analysis-control input,
+.analysis-control select {
+    min-width: 0;
+
+    padding: 12px 14px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    background: #050d16;
+
+    color: white;
+
+    outline: none;
+}
+
+
+.analysis-control select option {
+    background: #071421;
+
+    color: white;
+}
+
+
+.analysis-control input:focus,
+.analysis-control select:focus {
+    border-color: var(--accent);
+}
+
+
+.analyze-button {
+    white-space: nowrap;
+}
+
+
+.current-analysis {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-top: 18px;
+
+    padding: 12px 15px;
+
+    background: #071421;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+}
+
+
+.current-analysis span {
+    color: var(--muted);
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+
+    font-weight: bold;
+}
+
+
+.current-analysis strong {
+    color: var(--accent);
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   ANALYSIS SUMMARY
+   ===================================================== */
+
+.analysis-summary {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+
+.summary-card {
+    padding: 18px;
+
+    background: #071421;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+}
+
+
+.summary-card span {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+}
+
+
+.summary-card strong {
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: 22px;
+}
+
+
+/* =====================================================
+   RESULTS
+   ===================================================== */
+
+.results-heading {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-top: 35px;
+
+    margin-bottom: 15px;
+}
+
+
+.results-heading h3 {
+    margin: 0;
+}
+
+
+#analysisStatus,
+#esiStatus {
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+.crater-results {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+}
+
+
+.crater-card {
+    padding: 22px;
+
+    background: #071421;
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+}
+
+
+.crater-top {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+
+.crater-id {
+    font-size: 16px;
+
+    font-weight: bold;
+}
+
+
+.confidence {
+    color: var(--success);
+
+    font-weight: bold;
+}
+
+
+.crater-metrics {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+
+.metric {
+    padding: 12px;
+
+    background: #0b1b2a;
+
+    border-radius: 8px;
+}
+
+
+.metric span {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+}
+
+
+.metric strong {
+    display: block;
+
+    margin-top: 4px;
+}
+
+
+.empty-state {
+    padding: 45px;
+
+    text-align: center;
+
+    border: 1px dashed var(--border);
+
+    border-radius: 10px;
+
+    color: var(--muted);
+}
+
+
+.empty-icon {
+    margin-bottom: 10px;
+
+    font-size: 35px;
+}
+
+
+/* =====================================================
+   RAW DATA
+   ===================================================== */
+
+.raw-data {
+    margin-top: 25px;
+
+    border-top: 1px solid var(--border);
+
+    padding-top: 18px;
+
+    color: var(--muted);
+}
+
+
+.raw-data summary {
+    cursor: pointer;
+}
+
+
+.raw-data pre {
+    margin-top: 15px;
+
+    padding: 18px;
+
+    background: #030911;
+
+    border-radius: 8px;
+
+    overflow-x: auto;
+
+    color: #b8d7ef;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   MODULE 03 — FUSION
+   ===================================================== */
+
+.fusion-section {
+    margin-top: 20px;
+}
+
+
+.fusion-panel {
+    padding: 28px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+}
+
+
+.fusion-summary {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+.fusion-summary span {
+    color: var(--muted);
+
+    font-size: 11px;
+
+    letter-spacing: 1.5px;
+
+    font-weight: bold;
+}
+
+
+.fusion-summary strong {
+    color: var(--success);
+
+    font-size: 24px;
+}
+
+
+.fusion-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+
+.fusion-card {
+    padding: 18px;
+
+    background: #071421;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+}
+
+
+.fusion-card span {
+    display: block;
+
+    color: var(--accent);
+
+    font-size: 11px;
+
+    letter-spacing: 1.5px;
+
+    font-weight: bold;
+}
+
+
+.fusion-card strong {
+    display: block;
+
+    margin-top: 8px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   MODULE 04 — ESI
+   ===================================================== */
+
+.esi-section {
+    margin-top: 20px;
+}
+
+
+.esi-panel {
+    padding: 28px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+}
+
+
+.esi-main-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+}
+
+
+.esi-score-card {
+    position: relative;
+
+    padding: 28px;
+
+    min-height: 170px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #071421,
+            #0b1e30
+        );
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+
+.esi-score-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 140px;
+    height: 140px;
+
+    right: -55px;
+    bottom: -65px;
+
+    border-radius: 50%;
+
+    border: 1px solid #23425b;
+}
+
+
+.esi-score-card span {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+
+    font-weight: bold;
+}
+
+
+.esi-score-card strong {
+    display: block;
+
+    margin-top: 12px;
+
+    color: var(--text);
+
+    font-size: 46px;
+
+    line-height: 1;
+}
+
+
+.esi-classification {
+    display: inline-block;
+
+    margin-top: 14px;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    background: #102638;
+
+    border: 1px solid var(--border);
+
+    color: var(--success);
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 0.5px;
+}
+
+
+.esi-sensor-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 12px;
+}
+
+
+.esi-sensor-card {
+    padding: 18px;
+
+    background: #071421;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+}
+
+
+.esi-sensor-card span {
+    display: block;
+
+    color: var(--accent);
+
+    font-size: 11px;
+
+    letter-spacing: 1.5px;
+
+    font-weight: bold;
+}
+
+
+.esi-sensor-card strong {
+    display: block;
+
+    margin-top: 10px;
+
+    font-size: 22px;
+
+    color: var(--text);
+}
+
+
+.esi-control {
+    display: flex;
+
+    justify-content: flex-end;
+
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+
+/* =====================================================
+   PIPELINE
+   ===================================================== */
+
+.pipeline-section {
+    margin-top: 80px;
+}
+
+
+.pipeline {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 25px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+}
+
+
+.pipeline div:not(.arrow) {
+    color: var(--text);
+
+    font-size: 13px;
+
+    text-align: center;
+}
+
+
+.pipeline span {
+    display: block;
+
+    color: var(--accent);
+
+    font-size: 10px;
+
+    margin-bottom: 5px;
+}
+
+
+.arrow {
+    color: #506a80;
+}
+
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+footer {
+    padding: 35px 5%;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+
+    text-align: center;
+}
+
+
+footer div {
+    color: var(--text);
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+}
+
+
+footer p {
+    margin-bottom: 0;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   TABLET
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+    .sensor-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .analysis-control {
+        grid-template-columns: 1fr;
+    }
+
+
+    .analysis-summary {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .crater-results {
+        grid-template-columns: 1fr;
+    }
+
+
+    .fusion-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .esi-main-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .esi-sensor-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .pipeline {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+
+    .arrow {
+        text-align: center;
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    .topbar {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+
+    main {
+        padding: 30px 18px;
+    }
+
+
+    .section-heading {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+
+    .analysis-summary {
+        grid-template-columns: 1fr;
+    }
+
+
+    .fusion-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .esi-sensor-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .esi-score-card strong {
+        font-size: 38px;
+    }
+
+
+    .results-heading {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 8px;
+    }
+}
